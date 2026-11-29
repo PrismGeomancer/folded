@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FOLDED — Paperhands fold. You get paid.</title>
+<meta name="description" content="A Solana meme coin where every early sell pays the holders still in the hand. SOL lands in your wallet seconds later. No claiming, no staking.">
+<meta name="theme-color" content="#050505">
+<script>try{(function(){var r=matchMedia("(prefers-reduced-motion: reduce)").matches,f=/[?&]intro\b/.test(location.search);if(!r&&(f||!sessionStorage.getItem("folded-intro")))document.documentElement.classList.add("intro");})();}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FOLDED">
+<meta property="og:title" content="FOLDED — Paperhands fold. You get paid.">
+<meta property="og:description" content="A Solana meme coin where every early sell pays the holders still in the hand. SOL lands in your wallet seconds later. No claiming, no staking.">
+<meta property="og:image" content="https://onfolded.fun/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FOLDED: a playing card with a spade and a red folded corner. Paperhands fold. You get paid.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FOLDED — Paperhands fold. You get paid.">
+<meta name="twitter:description" content="A Solana meme coin where every early sell pays the holders still in the hand. SOL lands in your wallet seconds later. No claiming, no staking.">
+<meta name="twitter:image" content="https://onfolded.fun/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='256' height='256' role='img' aria-label='FOLDED logo: a playing card with a spade and a folded corner'%3E %3Ccircle cx='32' cy='32' r='32' fill='%23050505'/%3E %3Cpath d='M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z' fill='none' stroke='%23F6F6F4' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M49 39H39A4 4 0 0 0 35 43V53Z' fill='%23FF3B30' stroke='%23FF3B30' stroke-width='3.5' stroke-linejoin='round'/%3E %3Cpath d='M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z' transform='translate(1.5 1)' fill='%23F6F6F4'/%3E %3C/svg%3E">
+<link rel="alternate icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300 700;font-display:swap;src:url("fonts/space-grotesk.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url("fonts/jetbrains-mono.woff2") format("woff2")}
+
+/* Layout: one black field. Panels settle into place as you scroll; folded grey words can be tapped open. */
+:root{
+  --bg:#050505;
+  --panel:#0C0C0D;
+  --panel-2:#121213;
+  --fg:#F6F6F4;
+  --grey:#8E8E89;
+  --dim:#55554F;
+  --line:rgba(246,246,244,.13);
+  --line-2:rgba(246,246,244,.28);
+  --gain:#F6F6F4;
+  --neon-c:#F6F6F4;
+  --neon-g:#BDBDB8;
+  --neon-o:#8E8E89;
+  --neon-r:#6E6E69;
+  --fold:#FF3B30;
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;overflow-x:clip;
+  background-image:radial-gradient(rgba(246,246,244,.06) 1px,transparent 1px);background-size:24px 24px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:12px}
+.eyebrow svg{width:16px;height:16px;flex:none}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;letter-spacing:-.03em;text-wrap:balance;margin:0}
+.g{color:var(--grey)}
+:focus-visible{outline:2px solid var(--fold);outline-offset:3px}
+.px{shape-rendering:crispEdges}
+@keyframes turn{0%,8%{transform:rotate(0)}65%,100%{transform:rotate(180deg)}}
+
+/* monochrome accents */
+.card{border-color:var(--neon-c);box-shadow:0 0 0 1px rgba(255,255,255,0.075),0 0 28px rgba(255,255,255,0.084),inset 0 0 40px rgba(255,255,255,0.024)}
+.brand{border-color:var(--neon-c);box-shadow:0 0 14px rgba(255,255,255,0.075)}
+.brand svg,.corner svg,.eyebrow svg{color:var(--neon-c)}
+.btn{transition:transform .15s,box-shadow .25s,background .2s,color .2s,border-color .2s}
+.btn:hover{box-shadow:0 0 22px rgba(255,255,255,0.165)}
+.btn.ghost:hover{border-color:var(--neon-c);color:var(--neon-c)}
+.stat .v.gain,.engine-body div .ok{color:var(--neon-g);text-shadow:0 0 12px rgba(255,255,255,0.135)}
+.step.hot,.formula,.tier.top{border-color:var(--neon-o);box-shadow:0 0 22px rgba(255,255,255,0.054)}
+.step:hover,.tier:hover,.tier:focus-visible{border-color:var(--neon-c);box-shadow:0 0 22px rgba(255,255,255,0.06)}
+.bar50 .a{background:var(--neon-c);color:#001114}
+.tag.sent{background:var(--neon-g);border-color:var(--neon-g);color:#061400}
+.toast{background:var(--neon-g);color:#061400;box-shadow:0 0 24px rgba(255,255,255,0.15)}
+.hunt .dots i.on{background:var(--neon-c);border-color:var(--neon-c);box-shadow:0 0 6px var(--neon-c)}
+.fab{border-color:var(--neon-c);box-shadow:0 0 20px rgba(255,255,255,0.105)}
+.fab svg{color:var(--neon-c)}
+.links a:hover{color:var(--neon-c)}
+.hero{box-shadow:0 0 0 1px rgba(255,255,255,0.018),0 30px 80px rgba(0,0,0,.5)}
+
+/* statement band */
+.statement{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.4vw,28px);padding-block:clamp(56px,9vw,104px);text-align:center;flex-wrap:wrap}
+.statement svg{width:clamp(34px,5vw,58px);height:clamp(34px,5vw,58px);flex:none}
+.statement p{margin:0;font-family:var(--f-display);font-weight:500;letter-spacing:-.03em;font-size:clamp(34px,5.4vw,76px);line-height:1.05;text-wrap:balance}
+
+.hold-line{margin:0;font-family:var(--f-display);font-weight:500;letter-spacing:-.02em;font-size:clamp(22px,2.3vw,30px);line-height:1.1;color:var(--grey);display:flex;align-items:center;gap:14px}
+.hold-line::before{content:"";width:28px;height:2px;background:var(--fg);flex:none}
+.hold-line b{color:var(--fg);font-weight:500}
+.ca-row{display:flex;align-items:stretch;gap:0;border:1px solid var(--line);background:var(--panel);max-width:100%;min-width:0;width:fit-content}
+.ca-row .ca-k{display:grid;place-items:center;padding:0 12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;color:#000;background:var(--fg);font-weight:700}
+.ca-row .ca-v{padding:12px 14px;font-family:var(--f-mono);font-size:13px;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.ca-row .ca-ic{display:grid;place-items:center;width:44px;min-height:44px;flex:none;border:0;border-left:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none}
+.ca-row .ca-ic:hover{background:#151515}
+.ca-row .ca-ic.done{background:var(--fg);color:#000}
+.foot-ca{margin-top:4px}
+.brand,.links a,.ca,.nav .btn{white-space:nowrap}
+@media (max-width:1320px){.ca{display:none}}
+.card{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* living background */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
+.vignette{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(120% 80% at 50% 0%,transparent 40%,rgba(0,0,0,.55) 100%)}
+
+/* folded words: a dog-eared word, tap to unfold it */
+.fw{display:inline-block;position:relative;line-height:1;vertical-align:baseline;margin:0;border:0;background:none;font:inherit;letter-spacing:inherit;padding:0 .04em;color:var(--grey);cursor:pointer;
+  transform-origin:50% 100%;transform:perspective(600px) rotateX(46deg);transition:transform .22s cubic-bezier(.3,.7,.2,1),color .22s,background-size .7s cubic-bezier(.2,.7,.2,1) .15s}
+.fw::after{content:"";position:absolute;top:0;right:-.02em;width:.3em;height:.3em;background:var(--fold);clip-path:polygon(0 0,0 100%,100% 100%);transform-origin:0 100%;transition:transform .22s cubic-bezier(.3,.7,.2,1),opacity .22s;pointer-events:none}
+.fw:hover{color:#B5B5B0;transform:perspective(600px) rotateX(30deg)}
+.fw:hover::after{transform:rotate(-12deg)}
+.lede .fw{transform:perspective(300px) rotateX(32deg)}
+.lede .fw:hover{transform:perspective(300px) rotateX(20deg)}
+.fw.up,.lede .fw.up{transform:none;color:var(--fg)}
+.fw.up::after{transform:scale(0);opacity:0}
+.fw.up.keep-grey{color:var(--grey)}
+h1 .fw,h2 .fw,.statement .fw{background-image:linear-gradient(var(--fold),var(--fold));background-repeat:no-repeat;background-position:0 100%;background-size:0 max(2px,.045em);padding-bottom:.08em}
+.drawn h1 .fw,.drawn h2 .fw,.drawn.statement .fw,.drawn .statement .fw{background-size:100% max(2px,.045em)}
+.hunt{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12px;color:var(--grey);letter-spacing:.06em}
+.hunt b{color:var(--fg);font-weight:500}
+.hunt .dots{display:flex;gap:4px}
+.hunt .dots i{width:8px;height:8px;border:1px solid var(--line-2);display:block}
+.hunt .dots i.on{background:var(--fg);border-color:var(--fg)}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(5,5,5,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;border:1px solid var(--fg);padding:9px 14px 9px 10px;min-height:44px;font-family:var(--f-display);font-weight:600;letter-spacing:.14em;font-size:14px}
+.brand svg{width:22px;height:22px}
+.links{display:flex;gap:0;margin-right:auto}
+.links a{position:relative;text-decoration:none;color:var(--grey);font-size:15px;padding:10px 10px;min-height:44px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+.links a:hover{color:var(--fg);background:var(--panel-2)}
+.links a.on{color:var(--fg)}
+.links a.on::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--fold)}
+.ca{font-family:var(--f-mono);font-size:13px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:9px 12px;min-height:44px;cursor:pointer}
+.ca:hover{border-color:var(--grey)}
+.xbtn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);text-decoration:none}
+.xbtn:hover{border-color:var(--grey)}
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-body);font-weight:500;font-size:16px;padding:14px 20px;min-height:44px;border:1px solid var(--fg);background:var(--fg);color:var(--bg);text-decoration:none;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn:not(.ghost):hover{background:var(--fold);border-color:var(--fold);color:var(--bg);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line-2)}
+.btn.ghost:hover{border-color:var(--fg)}
+.btn.sm{padding:10px 14px;font-size:14px}
+@media (max-width:1120px){.nav{flex-wrap:wrap;height:auto;row-gap:0;column-gap:12px;padding-top:10px}.brand{margin-right:auto}
+  .links{order:9;flex-basis:100%;min-width:0;overflow-x:auto;scrollbar-width:none;margin:0 -10px}.links::-webkit-scrollbar{display:none}.links a{flex:none;font-size:14px}
+  html{scroll-padding-top:128px}}
+@media (max-width:520px){.links{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.links a:last-child{margin-right:48px}}
+@media (max-width:520px){.ca{display:none}.nav .btn.sm{display:none}.brand{white-space:nowrap}}
+
+/* panels settle in once, folding over on demand */
+.flip{transform-origin:50% 50%}
+.flip.play{animation:flipin .6s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes flipin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.flip.wave{animation:wave .9s cubic-bezier(.7,0,.2,1)}
+@keyframes wave{from{transform:none}50%{transform:perspective(1600px) rotateX(-84deg)}to{transform:none}}
+
+/* hero */
+.hero{border:1px solid var(--line);margin-top:40px;background:rgba(5,5,5,.7);display:grid;grid-template-columns:1.05fr .95fr}
+.hero-copy{padding:56px 48px;display:flex;flex-direction:column;gap:26px;min-width:0}
+.hero h1{font-size:clamp(44px,6.4vw,84px);line-height:.98}
+.lede{font-size:18px;color:#C9C9C4;max-width:52ch;margin:0}
+.lede strong{color:var(--fg);font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:20px}
+.stat{min-width:0;display:flex;flex-direction:column}
+.stat .k{margin-bottom:auto}
+.stat .k{font-family:var(--f-mono);font-size:12px;color:var(--grey);letter-spacing:.06em}
+.stat .v{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums;margin-top:4px;transition:color .4s;overflow-wrap:anywhere}
+.stat .v.gain{color:var(--gain)}
+.stat .v.bump{color:var(--fg)}
+.live-tag{font-family:var(--f-mono);font-size:11px;color:var(--grey);border:1px solid var(--line-2);padding:3px 8px;align-self:flex-start;letter-spacing:.08em;display:inline-flex;align-items:center;gap:8px}
+.live-tag::before{content:"";width:6px;height:6px;background:var(--fold);flex:none}
+.feed-bar .tag.live-tag{display:inline-flex;align-items:center;gap:8px;padding:3px 8px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stage{border-left:1px solid var(--line);padding:40px 32px;display:flex;flex-direction:column;align-items:center;gap:44px;min-width:0;position:relative}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.hero-stage{border-left:0;border-top:1px solid var(--line);padding:36px 18px}.hero-copy{padding:40px 22px}}
+@media (max-width:420px){.stats{gap:10px}.stat .v{font-size:17px}.stat .k{font-size:11px}}
+
+/* hero card: the bottom-right corner is folded over */
+.card-wrap{width:min(100%,380px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.card{--ear:clamp(52px,19%,76px);position:relative;aspect-ratio:5/7;width:100%;max-width:100%;border:1.5px solid var(--fg);border-radius:22px;background:var(--bg);display:grid;place-items:center;cursor:pointer;
+  clip-path:polygon(-40px -40px,calc(100% + 40px) -40px,calc(100% + 40px) calc(100% - var(--ear) - 40px),calc(100% - var(--ear) - 40px) calc(100% + 40px),-40px calc(100% + 40px))}
+.card::before{content:"";position:absolute;inset:12px;border:1px dashed var(--line);border-radius:14px;pointer-events:none}
+.card canvas{width:88%;max-width:100%;aspect-ratio:1;display:block;filter:drop-shadow(0 0 6px rgba(255,255,255,0.165)) drop-shadow(0 0 14px rgba(255,255,255,0.075))}
+.card .ear{position:absolute;right:-1px;bottom:-1px;width:var(--ear);height:var(--ear);background:var(--fold);clip-path:polygon(0 0,100% 0,0 100%);border-radius:0 0 0 0;transform-origin:50% 50%;
+  animation:peel 7s ease-in-out 2s infinite;pointer-events:none}
+.card.peel .ear{animation:peeltap .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes peel{0%,86%,100%{transform:none}91%{transform:perspective(320px) rotate3d(1,-1,0,-34deg)}}
+@keyframes peeltap{0%,100%{transform:none}45%{transform:perspective(320px) rotate3d(1,-1,0,-62deg)}}
+.corner{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.18em}
+.corner svg{width:22px;height:22px}
+.corner.tl{top:22px;left:22px}
+.card-wrap .hint{text-align:center;font-family:var(--f-mono);font-size:11px;color:var(--grey);letter-spacing:.1em}
+
+/* instant payout toasts */
+.toasts{position:absolute;top:22px;right:22px;left:22px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;z-index:3}
+.toast{font-family:var(--f-mono);font-size:12px;background:var(--fg);color:var(--bg);padding:9px 12px;display:flex;gap:10px;align-items:center;max-width:100%;animation:tin .5s cubic-bezier(.2,.8,.2,1) both}
+.toast b{font-weight:500}
+.toast.out{animation:tout .4s ease forwards}
+@keyframes tin{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tout{to{transform:translateX(30px);opacity:0}}
+
+/* engine log */
+.engine{width:100%;border:1px solid var(--line);background:var(--panel);font-family:var(--f-mono);font-size:12.5px}
+.engine-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);color:var(--grey);letter-spacing:.1em;font-size:11px}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:7px;height:7px;background:var(--fold);display:inline-block;animation:pulse 3s ease-in-out infinite}
+.engine-body{padding:12px 14px;height:196px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.engine-body .ev{flex-shrink:0;display:flex;flex-direction:column;gap:2px;padding-left:10px;border-left:1px solid var(--line-2)}
+.engine-body .ev.hit{border-left-color:var(--fold)}
+.engine-body .ev div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#B9B9B4;line-height:1.55}
+.engine-body .ev div+div{color:var(--grey)}
+.engine-body div b{font-weight:500;color:var(--fg)}
+.engine-body div .ok{color:var(--gain)}
+.engine-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);flex-wrap:wrap}
+.engine-foot:not(:has(:not([hidden]))){display:none}
+.chip{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line-2);background:transparent;color:var(--fg);padding:7px 12px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip:hover{border-color:var(--fg)}
+.chip .sq{width:7px;height:7px;background:var(--fold)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ticker */
+.ticker{border:1px solid var(--line);border-top:0;overflow:hidden;white-space:nowrap;font-family:var(--f-mono);font-size:12px;color:var(--grey);letter-spacing:.12em}
+.ticker-track{display:inline-flex;align-items:center;gap:48px;padding:12px 0;animation:tick 42s linear infinite}
+.ticker-track span b{color:var(--fg);font-weight:500}
+.ticker-track .sep{display:inline-block;width:5px;height:5px;background:var(--fold)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding-block:96px;border-top:1px solid var(--line)}
+section.first{border-top:0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:48px}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px);line-height:1.02}
+.sec-head p{margin:0;color:var(--grey);max-width:52ch}
+@media (max-width:800px){.sec-head{grid-template-columns:1fr}section{padding-block:72px}}
+
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step{padding:26px 22px 28px;border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:14px;min-width:0;position:relative;transition:border-color .25s}
+.step:hover{border-color:var(--fg)}
+.step .n{font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;color:var(--grey);display:flex;justify-content:space-between;gap:8px}
+.step h3{font-size:24px;line-height:1.1}
+.step p{margin:0;font-size:15px;color:#B9B9B4}
+.step.hot{border-color:var(--fg)}
+.step.hot h3{color:var(--fg)}
+.step .mini{position:absolute;top:22px;right:20px;width:18px;height:18px;opacity:0;transition:opacity .25s}
+.step:hover .mini{opacity:1}
+.pixrow{display:flex;gap:4px;height:36px;align-items:flex-end}
+.pixrow span{width:10px;background:var(--fg)}
+.pixrow span:nth-child(even){background:var(--grey)}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.rule{position:relative;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0;background:var(--bg)}
+.rule .val{font-family:var(--f-mono);font-size:30px;letter-spacing:-.02em;padding-right:40px}
+.rule .lbl{font-size:14px;color:var(--grey);max-width:34ch}
+.rule .ic{position:absolute;top:20px;right:18px;width:30px;height:30px;opacity:.85}
+@media (max-width:800px){.rules{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.rules{grid-template-columns:1fr}}
+
+/* fee split */
+.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.split-bar{border:1px solid var(--line);background:var(--panel);padding:28px;display:flex;flex-direction:column;gap:22px;min-width:0}
+.split-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.split-head .pot{width:30px;height:auto;flex:none;margin-top:-8px}
+.bar50{display:flex;height:56px;border:1px solid var(--line-2)}
+.bar50 div{display:flex;align-items:center;padding:0 16px;font-family:var(--f-mono);font-size:13px;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.bar50 .a{flex:50;background:var(--fg);color:var(--bg)}
+.bar50 .b{flex:50;color:var(--grey);background:repeating-linear-gradient(135deg,transparent 0 6px,rgba(246,246,244,.06) 6px 7px)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;color:var(--grey)}
+.legend b{display:block;color:var(--fg);font-family:var(--f-mono);font-weight:500;font-size:20px;margin-bottom:4px}
+.formula{border:1px solid var(--fg);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0;background:var(--bg)}
+.formula code{font-family:var(--f-mono);font-size:clamp(16px,2vw,20px);line-height:1.5;color:var(--fg);overflow-wrap:anywhere}
+.formula p{margin:0;font-size:14px;color:var(--grey)}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+@media (max-width:420px){.bar50 div{padding:0 10px;font-size:12px}.split-bar,.formula{padding:22px}}
+
+/* tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tier{position:relative;border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:18px;background:var(--panel);min-width:0;transition:border-color .2s,transform .2s;cursor:default}
+.tier:hover,.tier:focus-visible{border-color:var(--fg);transform:translateY(-3px)}
+.tier.top{border-color:var(--line-2);clip-path:polygon(-30px -30px,calc(100% + 30px) -30px,calc(100% + 30px) calc(100% - 58px),calc(100% - 58px) calc(100% + 30px),-30px calc(100% + 30px))}
+.tier.top::after{content:"";position:absolute;right:-1px;bottom:-1px;width:28px;height:28px;background:var(--fold);clip-path:polygon(0 0,100% 0,0 100%)}
+.tier-top{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-mono);font-size:12px;letter-spacing:.2em;color:var(--grey)}
+.pips{display:flex;gap:10px;height:104px;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:12px;padding:14px}
+.pips svg{height:100%;width:auto;max-width:100%;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.tier:hover .pips svg,.tier:focus-visible .pips svg{transform:translateY(-3px)}
+.tier h3{font-size:30px}
+.tier dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px}
+.tier dt{color:var(--grey);font-family:var(--f-mono);font-size:12px;align-self:center}
+.tier dd{margin:0;text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+@media (max-width:820px){.tiers{grid-template-columns:1fr}}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.calc-in{padding:28px;display:grid;gap:18px;border-right:1px solid var(--line);min-width:0;background:var(--bg)}
+.field{display:grid;gap:6px}
+.field label{font-family:var(--f-mono);font-size:12px;color:var(--grey);letter-spacing:.06em;display:flex;justify-content:space-between;gap:8px}
+.field input{font-family:var(--f-mono);font-size:18px;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:12px 14px;width:100%;min-height:48px;font-variant-numeric:tabular-nums}
+.field input:focus{border-color:var(--fg);outline:none}
+.field input:focus-visible{outline:2px solid var(--fold);outline-offset:2px}
+.calc-out{padding:28px;display:flex;flex-direction:column;gap:20px;background:var(--panel);min-width:0}
+.big-num{font-family:var(--f-mono);font-size:clamp(40px,6vw,64px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.big-num small{font-size:.35em;color:var(--grey);letter-spacing:0;margin-left:8px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:120px 1fr 80px;gap:12px;align-items:center;font-family:var(--f-mono);font-size:12px;color:var(--grey)}
+.bar .track{height:8px;background:var(--line);position:relative}
+.bar .fill{position:absolute;inset:0 auto 0 0;background:var(--fg);transition:width .5s}
+.bar .num{text-align:right;color:var(--fg);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--grey);margin:0}
+.tier-badge{font-family:var(--f-mono);font-size:12px;border:1px solid var(--fg);padding:4px 10px;align-self:flex-start;letter-spacing:.12em}
+@media (max-width:820px){.calc{grid-template-columns:1fr}.calc-in{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:420px){.calc-in,.calc-out{padding:22px}.bar{grid-template-columns:96px 1fr 64px;gap:8px}}
+
+/* feed */
+.feed-wrap{border:1px solid var(--line);overflow-x:auto;background:var(--panel);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-family:var(--f-mono);font-size:13px;min-width:680px}
+th{text-align:left;font-weight:500;font-size:11px;letter-spacing:.16em;color:var(--grey);padding:14px 16px;border-bottom:1px solid var(--line-2);text-transform:uppercase}
+td{padding:13px 16px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right}
+td.muted{color:var(--grey)}
+.tag{display:inline-block;padding:2px 8px;font-size:11px;letter-spacing:.1em;border:1px solid var(--line-2);color:var(--grey)}
+.tag.sent{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.tag.fold{border-color:var(--fold);color:var(--fold)}
+tr.new{animation:rowin .9s ease}
+@keyframes rowin{from{background:rgba(246,246,244,.12)}to{background:transparent}}
+tr.flash td:first-child{animation:edge .6s ease-out forwards}
+@keyframes edge{from{box-shadow:inset 3px 0 0 rgba(255,59,48,1)}to{box-shadow:inset 3px 0 0 rgba(255,59,48,0)}}
+.feed-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+.feed-bar:not(:has(:not([hidden]))){display:none}
+
+/* wallet lookup */
+.lookup{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.lookup form{padding:28px;display:grid;gap:14px;align-content:start;border-right:1px solid var(--line);min-width:0}
+.lookup .row{display:flex;gap:10px;flex-wrap:wrap}
+.lookup input{flex:1 1 220px;min-width:0;min-height:48px;font-family:var(--f-mono);font-size:15px;background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:13px 14px}
+.lookup input:focus{border-color:var(--fg);outline:none}
+.lookup input:focus-visible{outline:2px solid var(--fold);outline-offset:2px}
+.lookup .err{font-size:13px;color:#F2A8A0;margin:0}
+.lookup-out{padding:28px;background:var(--panel);display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;align-content:start;min-width:0}
+.lookup-out .k{font-family:var(--f-mono);font-size:12px;color:var(--grey);letter-spacing:.06em}
+.lookup-out .v{font-family:var(--f-mono);font-size:20px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.lookup-out .wide{grid-column:1/-1}
+@media (max-width:820px){.lookup{grid-template-columns:1fr}.lookup form{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:420px){.lookup form,.lookup-out{padding:22px}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+details{border-top:1px solid var(--line);padding:20px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-family:var(--f-display);font-size:20px;display:flex;justify-content:space-between;gap:16px;min-height:44px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-mono);color:var(--grey);transition:transform .25s,color .25s;flex:none}
+details[open] summary::after{transform:rotate(45deg);color:var(--fold)}
+details p{margin:12px 0 0;color:#B9B9B4;max-width:62ch}
+@media (max-width:800px){.faq{grid-template-columns:1fr;gap:24px}}
+
+footer{border-top:1px solid var(--line);padding-block:40px 120px;color:var(--grey);font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot p{margin:0;max-width:70ch}
+
+/* floating fold button */
+.fab{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:40;width:62px;height:86px;border:1.5px solid var(--fg);border-radius:10px;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-family:var(--f-mono);font-size:9px;letter-spacing:.16em;transition:transform .3s;
+  clip-path:polygon(-30px -30px,calc(100% + 30px) -30px,calc(100% + 30px) calc(100% - 47px),calc(100% - 47px) calc(100% + 30px),-30px calc(100% + 30px))}
+.fab::after{content:"";position:absolute;right:-1.5px;bottom:-1.5px;width:17px;height:17px;background:var(--fold);clip-path:polygon(0 0,100% 0,0 100%)}
+.fab:hover{transform:translateY(-3px)}
+.fab svg{width:26px;height:26px}
+.fab.go{animation:fabgo .9s cubic-bezier(.7,0,.2,1)}
+@keyframes fabgo{50%{transform:perspective(400px) rotateY(180deg)}to{transform:none}}
+
+@media (max-width:520px){.fab{width:48px;height:66px;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));gap:4px;clip-path:polygon(-30px -30px,calc(100% + 30px) -30px,calc(100% + 30px) calc(100% - 36px),calc(100% - 36px) calc(100% + 30px),-30px calc(100% + 30px))}.fab svg{width:20px;height:20px}.fab::after{width:13px;height:13px}}
+
+/* opening sequence: the card draws, the spade builds, the corner folds */
+#intro{display:none}
+html.intro{overflow:hidden}
+html.intro #intro{display:block}
+#intro{position:fixed;inset:0;z-index:200}
+#intro .in-bg{position:absolute;inset:0;background-color:var(--bg);background-image:radial-gradient(rgba(246,246,244,.06) 1px,transparent 1px);background-size:24px 24px}
+#intro .in-stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(22px,4vh,40px);padding:24px}
+.in-card{--r:18px;--e:56px;position:relative;width:min(300px,68vw,calc(46vh * 5 / 7));aspect-ratio:5/7;flex:none;transform-origin:0 0;will-change:transform}
+.in-halo{position:absolute;inset:-35%;background:radial-gradient(closest-side,rgba(246,246,244,.075),transparent);opacity:0;pointer-events:none}
+.in-outline{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.in-outline path{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1}
+.in-body{position:absolute;inset:0;border:1.5px solid var(--fg);border-radius:var(--r);background:var(--bg);opacity:0;
+  clip-path:polygon(-1px -1px,calc(100% + 1px) -1px,calc(100% + 1px) calc(100% - var(--e)),calc(100% - var(--e)) calc(100% + 1px),-1px calc(100% + 1px))}
+.in-spade{position:absolute;left:6%;top:50%;width:88%;height:auto;transform:translateY(-50%);overflow:visible}
+.in-spade rect{transform-box:fill-box;transform-origin:50% 50%;opacity:0}
+.in-flapwrap{position:absolute;right:0;bottom:0;width:var(--e);height:var(--e);perspective:calc(var(--e) * 4.2);perspective-origin:50% 50%;opacity:0;z-index:2}
+.in-flap{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 50%}
+.in-flap .f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.in-flap .front{background:var(--bg);border-right:1.5px solid var(--fg);border-bottom:1.5px solid var(--fg);border-bottom-right-radius:var(--r);clip-path:polygon(100% 0,100% 100%,0 100%)}
+.in-flap .sheen{position:absolute;inset:0;background:linear-gradient(135deg,transparent 40%,rgba(246,246,244,.28));opacity:0}
+.in-flap .back{background:var(--fold);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate3d(1,-1,0,180deg)}
+.in-flap .shade{position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,rgba(0,0,0,.55));opacity:1}
+.in-seam{position:absolute;right:0;bottom:0;width:var(--e);height:var(--e);overflow:visible;opacity:0;pointer-events:none}
+.in-word{display:flex;align-items:flex-start;font-family:var(--f-display);font-weight:600;font-size:clamp(34px,6.2vw,70px);line-height:1;color:var(--fg);position:relative}
+.in-word .m{display:block;overflow:hidden;padding:.08em 0 .04em}
+.in-word .m+.m{margin-left:.16em}
+.in-word .m span{display:block;transform:translateY(115%)}
+.in-word .ear{position:absolute;top:.08em;right:-.04em;width:.26em;height:.26em;background:var(--fold);clip-path:polygon(0 0,0 100%,100% 100%);transform:scale(0);transform-origin:0 100%}
+.in-tag{position:relative;font-family:var(--f-mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--grey);padding-bottom:14px;text-align:center;opacity:0}
+.in-tag i{position:absolute;left:50%;bottom:0;width:44px;height:2px;margin-left:-22px;background:var(--fold);transform:scaleX(0)}
+.in-skip{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));min-height:44px;padding:0 16px;font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--grey);background:transparent;border:1px solid var(--line);cursor:pointer;opacity:0;transition:color .2s,border-color .2s}
+.in-skip:hover{color:var(--fg);border-color:var(--line-2)}
+
+@media (prefers-reduced-motion:reduce){
+  #intro{display:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .ticker-track,.card .ear,.live i{animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="intro">
+  <div class="in-bg"></div>
+  <div class="in-stage" aria-hidden="true">
+    <div class="in-card">
+      <div class="in-halo"></div>
+      <svg class="in-outline"><path class="l"/><path class="r"/></svg>
+      <div class="in-body"><svg class="in-spade" viewBox="0 0 34 34"></svg></div>
+      <svg class="in-seam" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="0" y1="100" x2="100" y2="0" stroke="#F6F6F4" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg>
+      <div class="in-flapwrap"><div class="in-flap"><div class="f front"><span class="sheen"></span></div><div class="f back"><span class="shade"></span></div></div></div>
+    </div>
+    <div class="in-word"><span class="m"><span>F</span></span><span class="m"><span>O</span></span><span class="m"><span>L</span></span><span class="m"><span>D</span></span><span class="m"><span>E</span></span><span class="m"><span>D</span></span><span class="ear"></span></div>
+    <div class="in-tag">Paperhands fold · You get paid<i></i></div>
+  </div>
+  <button class="in-skip" type="button">Skip intro</button>
+</div>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="FOLDED home"><svg class="mark" viewBox="8 7 48 48" aria-hidden="true" focusable="false"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="currentColor"/></svg>FOLDED</a>
+    <nav class="links" aria-label="Main">
+      <a href="#mechanic">Mechanic</a>
+      <a href="#fees">Fees</a>
+      <a href="#tiers">Tiers</a>
+      <a href="#wallet">My wallet</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#feed">Live payouts</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="ca" id="ca-btn" type="button" data-copy data-need="ca" title="Copy contract address" hidden>CA: <span id="ca-text" data-ca data-short></span></button>
+    <a class="xbtn" data-x data-need="x" href="#" target="_blank" rel="noopener" aria-label="FOLDED on X" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.3L1 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero flip">
+      <div class="hero-copy">
+        <div class="eyebrow"><svg class="logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg>Hold · Outlast · Earn</div>
+        <p class="hold-line"><span>Hold the <b>hand.</b></span></p>
+        <h1>Paperhands fold.<br>You get <button class="fw keep-grey" type="button" aria-pressed="false">paid.</button></h1>
+        <p class="lede">Every time someone sells within 15 minutes of buying, holders get paid <strong>instantly</strong>. SOL lands in your wallet seconds after the <button class="fw" type="button" aria-pressed="false">fold</button>. No claiming, no staking, no waiting.</p>
+        <div class="hunt" id="hunt"><span>Spot a folded word? Tap it to unfold it.</span><span class="dots" id="hunt-dots" aria-hidden="true"></span><b id="hunt-count" aria-live="polite">0/10</b></div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><div class="k">the pot</div><div class="v" id="s-pool">0.000 SOL</div></div>
+          <div class="stat"><div class="k">paid to holders</div><div class="v gain" id="s-paid">0.000 SOL</div></div>
+          <div class="stat"><div class="k">folds caught</div><div class="v" id="s-caught">0</div></div>
+        </div>
+        <span class="live-tag" hidden>LIVE · READ FROM THE CHAIN</span>
+        <div class="cta">
+          <a class="btn" href="#mechanic">How it works</a>
+          <a class="btn ghost" data-axiom data-need="axiom" href="#" target="_blank" rel="noopener" hidden>Trade on Axiom</a>
+        </div>
+        <div class="ca-row" data-need="ca" hidden>
+          <span class="ca-k">CA</span>
+          <code class="ca-v" data-ca></code>
+          <button class="ca-ic" type="button" data-copy aria-label="Copy contract address" title="Copy contract address"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+          <a class="ca-ic" data-x data-need="x" href="#" target="_blank" rel="noopener" aria-label="FOLDED on X" title="FOLDED on X" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.3L1 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
+        </div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="toasts" id="toasts" aria-live="polite"></div>
+        <div class="card-wrap">
+          <div class="card" id="card" role="button" tabindex="0" aria-label="Flip the FOLDED card">
+            <div class="corner tl"><svg class="logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg>F</div>
+            <canvas id="logo-big" width="664" height="664" aria-hidden="true"></canvas>
+            <span class="ear" aria-hidden="true"></span>
+          </div>
+          <div class="hint">TAP THE CARD TO FLIP IT</div>
+        </div>
+        <div class="engine">
+          <div class="engine-head"><span>F01 · FOLD ENGINE</span><span class="live"><i></i><span id="run-label">STANDBY</span></span></div>
+          <div class="engine-body" id="log"></div>
+          <div class="engine-foot">
+            <button class="chip" id="sim-btn" type="button" hidden><span class="sq"></span>simulate a fold</button>
+            <button class="chip" id="pause-btn" type="button" hidden>resume</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+    <div class="statement flip">
+      <svg class="logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg>
+      <p>You are <button class="fw" type="button" aria-pressed="false">still</button> in the hand.</p>
+    </div>
+  </div>
+
+  <section id="mechanic">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">The mechanic</div><h2>Their fold is <button class="fw" type="button" aria-pressed="false">your</button> <span class="g">payout.</span></h2></div>
+        <p>No tax, no custom token code. The coin trades on pump.fun and Axiom like any other. The fold logic runs in the payout layer, and every transfer is on-chain.</p>
+      </div>
+      <div class="steps">
+        <div class="step flip"><svg class="mini logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg><div class="n"><span>STEP 1</span><span>FEES IN</span></div><div class="pixrow" aria-hidden="true"><span style="height:30%"></span><span style="height:55%"></span><span style="height:40%"></span><span style="height:80%"></span><span style="height:60%"></span></div><h3>Trades fill the pot</h3><p>Every trade pays a creator fee. Half of it goes straight into the public pot.</p></div>
+        <div class="step flip"><svg class="mini logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg><div class="n"><span>STEP 2</span><span>CAUGHT</span></div><div class="pixrow" aria-hidden="true"><span style="height:95%"></span><span style="height:70%"></span><span style="height:45%"></span><span style="height:25%"></span><span style="height:10%"></span></div><h3>A paperhand folds</h3><p>The engine sees a sell from a wallet that bought less than 15 minutes ago.</p></div>
+        <div class="step flip hot"><svg class="mini logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg><div class="n"><span>STEP 3</span><span>INSTANT</span></div><div class="pixrow" aria-hidden="true"><span style="height:20%"></span><span style="height:95%"></span><span style="height:20%"></span><span style="height:95%"></span><span style="height:20%"></span></div><h3>The pot pays at once</h3><p>5% of that sale, up to 3% of the pot, is sent out within seconds. No batching by the day.</p></div>
+        <div class="step flip"><svg class="mini logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg><div class="n"><span>STEP 4</span><span>SPLIT</span></div><div class="pixrow" aria-hidden="true"><span style="height:35%"></span><span style="height:35%"></span><span style="height:65%"></span><span style="height:65%"></span><span style="height:95%"></span></div><h3>Holders get SOL</h3><p>The payout is split by balance and tier, straight to every qualifying wallet.</p></div>
+      </div>
+      <div class="rules">
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="28" fill="none"/><path d="M50 50L50 32"/><path d="M50 50L64 58"/><circle cx="75" cy="25" r="4" fill="#FF3B30"/></g></svg><div class="val">15 min</div><div class="lbl">Sell within 15 minutes of buying and the pot pays everyone else.</div></div>
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="33" cy="32" r="9" fill="none"/><circle cx="67" cy="68" r="9" fill="none"/><path d="M30 75L72 25"/><circle cx="75" cy="24" r="3" fill="#FF3B30"/></g></svg><div class="val">5% <span class="g">/ 3%</span></div><div class="lbl">Each payout is 5% of the early sale, never more than 3% of the pot.</div></div>
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="28" fill="none"/><path d="M50 50L50 32"/><path d="M50 50L64 58"/><path d="M32 79H68" fill="none" stroke="#FF3B30" stroke-width="6"/></g></svg><div class="val">15 min</div><div class="lbl">A wallet must hold for at least 15 minutes before it starts receiving payouts.</div></div>
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M29 45V30Q29 10 50 10Q71 10 71 30V45" fill="none"/><path d="M23 45H77V85H23Z" fill="none"/><circle cx="50" cy="62" r="5" fill="#FF3B30"/></g></svg><div class="val">10%</div><div class="lbl">No wallet can take more than 10% of a single payout.</div></div>
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="50" cy="65" rx="25" ry="8"/><path d="M25 65V76Q50 91 75 76V65M25 71Q50 86 75 71"/><path d="M28 58V50Q50 37 72 50V58M28 50Q50 63 72 50" fill="none"/><circle cx="50" cy="25" r="5" fill="#FF3B30"/></g></svg><div class="val">100k</div><div class="lbl">Minimum balance to qualify. Pot, burn and team wallets never qualify.</div></div>
+        <div class="rule flip"><svg class="ic" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="none" stroke="#F6F6F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="50" r="22" fill="none"/><circle cx="50" cy="50" r="6" fill="#FF3B30"/></g></svg><div class="val">0.0005</div><div class="lbl">Shares smaller than 0.0005 SOL carry over until they are worth sending.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">Fees</div><h2>Where every <button class="fw" type="button" aria-pressed="false">fee</button> goes.</h2></div>
+        <p>Paying a fixed share of a growing pot means the pot shrinks slowly on busy days and refills from trading. It can't be drained in one fold.</p>
+      </div>
+      <div class="split">
+        <div class="split-bar flip">
+          <div class="split-head"><div class="eyebrow">Creator fee split · fixed</div><svg class="pot" viewBox="136 36 240 400" aria-hidden="true" focusable="false"><g fill="#0C0C0D" stroke="#F6F6F4" stroke-width="15"><ellipse cx="256" cy="374" rx="105" ry="32"/><path d="M151 312V374C151 419 361 419 361 374V312"/><ellipse cx="256" cy="312" rx="105" ry="32"/></g><g fill="#0C0C0D" stroke="#F6F6F4" stroke-width="15"><ellipse cx="256" cy="307" rx="105" ry="32"/><path d="M151 245V307C151 352 361 352 361 307V245"/><ellipse cx="256" cy="245" rx="105" ry="32"/></g><g fill="#0C0C0D" stroke="#F6F6F4" stroke-width="15"><ellipse cx="256" cy="240" rx="105" ry="32"/><path d="M151 178V240C151 285 361 285 361 240V178"/><ellipse cx="256" cy="178" rx="105" ry="32"/></g><path d="M256 50V116" stroke="#FF3B30" stroke-width="18" stroke-linecap="round"/><path d="M233 97L256 121L279 97" fill="none" stroke="#FF3B30" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="bar50"><div class="a">50% THE POT</div><div class="b">50% TEAM</div></div>
+          <div class="legend">
+            <div><b>50%</b>Funds instant payouts to holders. Wallet published at launch.</div>
+            <div><b>50%</b>Development, marketing and the server that runs the engine.</div>
+          </div>
+        </div>
+        <div class="formula flip">
+          <div class="eyebrow">Payout per fold</div>
+          <code>payout = min(<br>&nbsp;&nbsp;5% × sale,<br>&nbsp;&nbsp;3% × pot<br>)</code>
+          <p>A 1 SOL fold pays holders 0.05 SOL. A 50 SOL fold hits the 3% cap, so one whale can never empty the pot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tiers">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">Tiers</div><h2>Hold a better hand, <span class="g">draw a bigger</span> <button class="fw" type="button" aria-pressed="false">share.</button></h2></div>
+        <p>Your weight is your balance times your tier multiplier. Bigger holders earn more per token, which gives everyone a reason to climb.</p>
+      </div>
+      <div class="tiers">
+        <article class="tier flip" tabindex="0" aria-label="Tier I, Pair: 100,000 minimum balance, 1.0× multiplier"><div class="tier-top"><span>TIER I</span><span>x1</span></div><div class="pips" data-pips="1" aria-hidden="true"><svg viewBox="140 110 232 292" aria-hidden="true" focusable="false"><g transform="translate(256 256) rotate(0)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="#F6F6F4"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="2" stroke-linejoin="round"/></g></g></svg></div><h3>Pair</h3><dl><dt>min balance</dt><dd>100,000</dd><dt>multiplier</dt><dd>1.0×</dd><dt>weight at min</dt><dd>100k</dd></dl></article>
+        <article class="tier flip" tabindex="0" aria-label="Tier II, Flush: 1,000,000 minimum balance, 2.0× multiplier"><div class="tier-top"><span>TIER II</span><span>x2</span></div><div class="pips" data-pips="2" aria-hidden="true"><svg viewBox="68 88 371 333" aria-hidden="true" focusable="false"><g transform="translate(206 250) rotate(-10)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="none" stroke="#F6F6F4" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(306 262) rotate(8)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="#F6F6F4"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="2" stroke-linejoin="round"/></g></g></svg></div><h3>Flush</h3><dl><dt>min balance</dt><dd>1,000,000</dd><dt>multiplier</dt><dd>2.0×</dd><dt>weight at min</dt><dd>2M</dd></dl></article>
+        <article class="tier flip top" tabindex="0" aria-label="Tier III, Royal: 5,000,000 minimum balance, 3.0× multiplier"><div class="tier-top"><span>TIER III</span><span>x3</span></div><div class="pips" data-pips="3" aria-hidden="true"><svg viewBox="14 90 484 343" aria-hidden="true" focusable="false"><g transform="translate(166 262) rotate(-18)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="none" stroke="#F6F6F4" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(256 250) rotate(0)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="none" stroke="#F6F6F4" stroke-width="2.5" stroke-linejoin="round"/></g></g><g transform="translate(346 262) rotate(18)"><g transform="scale(6) translate(-32 -31)"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="#0C0C0D" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="#F6F6F4"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="2" stroke-linejoin="round"/></g></g></svg></div><h3>Royal</h3><dl><dt>min balance</dt><dd>5,000,000</dd><dt>multiplier</dt><dd>3.0×</dd><dt>weight at min</dt><dd>15M</dd></dl></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="wallet">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">Your wallet</div><h2>Check <button class="fw" type="button" aria-pressed="false">your</button> hand.</h2></div>
+        <p>Paste a wallet address to see its tier, whether it's receiving payouts yet, and how much SOL it has received so far.</p>
+      </div>
+      <div class="lookup flip">
+        <form id="w-form" novalidate>
+          <label class="eyebrow" for="w-addr">Wallet address</label>
+          <div class="row"><input id="w-addr" type="text" autocomplete="off" spellcheck="false" placeholder="e.g. 7xKX…your wallet"><button class="btn" type="submit">Check</button></div>
+          <p class="err" id="w-err" role="alert" hidden></p>
+        </form>
+        <div class="lookup-out" id="w-out" aria-live="polite">
+          <div class="wide"><div class="k">status</div><div class="v" id="w-status">Paste an address to check it.</div></div>
+          <div><div class="k">balance</div><div class="v" id="w-bal">—</div></div>
+          <div><div class="k">tier</div><div class="v" id="w-tier">—</div></div>
+          <div><div class="k">received</div><div class="v" id="w-rec">—</div></div>
+          <div><div class="k">waiting to send</div><div class="v" id="w-pend">—</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">Calculator</div><h2>What would <button class="fw" type="button" aria-pressed="false">your hand</button> earn?</h2></div>
+        <p>An estimate, not a promise. It depends on how many paperhands fold, how big their sells are, and how full the pot is.</p>
+      </div>
+      <div class="calc flip">
+        <form class="calc-in" id="calc-form" novalidate>
+          <div class="field"><label for="c-bal"><span>your balance</span><span>tokens</span></label><input id="c-bal" type="number" min="0" step="1000" value="2000000" inputmode="numeric"></div>
+          <div class="field"><label for="c-n"><span>early sells per day</span><span>count</span></label><input id="c-n" type="number" min="0" step="1" value="60" inputmode="numeric"></div>
+          <div class="field"><label for="c-s"><span>average early sell</span><span>SOL</span></label><input id="c-s" type="number" min="0" step="0.1" value="1.2" inputmode="decimal"></div>
+          <div class="field"><label for="c-p"><span>pot size</span><span>SOL</span></label><input id="c-p" type="number" min="0" step="0.5" value="5" inputmode="decimal"></div>
+          <div class="field"><label for="c-w"><span>weight of other holders</span><span>tokens × tier</span></label><input id="c-w" type="number" min="0" step="1000000" value="189000000" inputmode="numeric"></div>
+        </form>
+        <div class="calc-out" aria-live="polite">
+          <span class="tier-badge" id="o-tier">FLUSH · 2×</span>
+          <div><div class="eyebrow" style="margin-bottom:10px">your estimated daily payouts</div><div class="big-num" id="o-day">0.0746<small>SOL</small></div></div>
+          <div class="bars">
+            <div class="bar"><span>per payout</span><div class="track"><div class="fill" id="b-per" style="width:100%"></div></div><span class="num" id="o-per">0.0600</span></div>
+            <div class="bar"><span>to all holders</span><div class="track"><div class="fill" id="b-all" style="width:100%"></div></div><span class="num" id="o-all">3.60</span></div>
+            <div class="bar"><span>your share</span><div class="track"><div class="fill" id="b-share" style="width:10%"></div></div><span class="num" id="o-share">2.07%</span></div>
+          </div>
+          <p class="note" id="o-note">Estimate assumes a steady pot; real payouts move with it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed">
+    <div class="wrap">
+      <div class="sec-head flip">
+        <div style="display:grid;gap:18px"><div class="eyebrow">Live payouts</div><h2>Who folded, <span class="g">who got</span> <button class="fw" type="button" aria-pressed="false">paid.</button></h2></div>
+        <p>Every early sell and the payout it triggered, newest first. <span id="feed-note">At launch this table reads straight from the chain. Until then it stays empty.</span></p>
+      </div>
+      <div class="feed-bar">
+        <span class="tag live-tag" hidden>LIVE · READ FROM THE CHAIN</span>
+        <button class="chip" id="sim-btn-2" type="button" hidden><span class="sq"></span>simulate a fold</button>
+      </div>
+      <div class="feed-wrap flip" tabindex="0" aria-label="Live payouts table">
+        <table>
+          <thead><tr><th>time</th><th>wallet</th><th class="r">sold</th><th class="r">held</th><th class="r">payout</th><th class="r">holders</th><th>status</th></tr></thead>
+          <tbody id="feed-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <div class="flip" style="display:grid;gap:18px;align-content:start"><div class="eyebrow"><svg class="sp" viewBox="112 76 288 340" aria-hidden="true" focusable="false"><path d="M256 96C225 139 132 197 132 266C132 325 192 348 237 309C235 349 219 370 204 396H308C293 370 277 349 275 309C320 348 380 325 380 266C380 197 287 139 256 96Z" fill="none" stroke="#F6F6F4" stroke-width="32" stroke-linejoin="round"/></svg>FAQ</div><h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.02">Before you <span class="g">take a</span> <button class="fw" type="button" aria-pressed="false">seat.</button></h2></div>
+      <div class="flip">
+        <details open><summary>Is this a normal token?</summary><p>Yes. It launches on pump.fun as a standard Solana token with no transfer tax and no custom token code. You can buy and sell it on Axiom or any other terminal.</p></details>
+        <details><summary>How fast are payouts?</summary><p>The engine watches every sell. When a paperhand folds, the payout is sent within seconds, usually in a few transactions for all qualifying holders. You don't claim or connect anything.</p></details>
+        <details><summary>Who pays the holders, the seller?</summary><p>No. The seller sells at the normal market price and pays nothing extra. The payout comes from the pot, which is filled by half of the coin's creator fees.</p></details>
+        <details><summary>How much of the creator fee goes to holders?</summary><p>50% of creator fees fill the pot. Each early sell pays out 5% of its size, capped at 3% of the pot. That keeps payouts tied to the fold and stops the pot from emptying.</p></details>
+        <details><summary>What counts as a paperhand?</summary><p>Any wallet that sells within 15 minutes of its last buy. The same 15 minutes works the other way: after you buy, you hold for 15 minutes and then start receiving payouts.</p></details>
+        <details><summary>Can the pot run out?</summary><p>It can get small, but never empty in one go, because each payout takes at most 3% of what's left. Quiet days mean smaller payouts until trading refills it.</p></details>
+        <details><summary>Can I game it with a second wallet?</summary><p>New wallets wait 15 minutes before receiving anything, and no wallet can take more than 10% of a payout. Folding on yourself to trigger payouts costs more in fees and slippage than it returns.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top" aria-label="Back to top"><svg class="mark" viewBox="8 7 48 48" aria-hidden="true" focusable="false"><path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="3.5" stroke-linejoin="round"/><path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="currentColor"/></svg>FOLDED</a>
+    <div class="ca-row foot-ca" data-need="ca" hidden>
+      <span class="ca-k">CA</span>
+      <code class="ca-v" data-ca></code>
+      <button class="ca-ic" type="button" data-copy aria-label="Copy contract address" title="Copy contract address"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="1"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
+      <a class="ca-ic" data-x data-need="x" href="#" target="_blank" rel="noopener" aria-label="FOLDED on X" title="FOLDED on X" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.1l-4.8-6.3L6.6 22H3.5l7.3-8.3L1 2h6.3l4.3 5.7L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/></svg></a>
+    </div>
+    <p>FOLDED is a meme coin. It has no intrinsic value and no expectation of financial return. Payouts depend on trading activity and can be zero. Only buy what you can afford to lose. Verify the contract address on the official X before you buy.</p>
+  </div>
+</footer>
+
+<button class="fab" id="fab" type="button" aria-label="Fold every panel on screen"><svg class="logo-sm px" viewBox="0 0 14 14" aria-hidden="true"></svg>FOLD</button>
+
+<script>
+(function(){
+  /* ---- site config: one place to set links and the API base. /api/site fills these at runtime when it answers. ---- */
+  var CONFIG={
+    api:"/api",   /* base for /stats, /feed, /wallet/<address>, /site */
+    ca:"",        /* contract address; empty hides every CA chip and copy button */
+    xUrl:"https://x.com/onFolded", /* official X profile; empty hides the X buttons */
+    axiomUrl:"",  /* Axiom trading link; empty hides the button */
+    siteUrl:"https://onfolded.fun"/* canonical site URL */
+  };
+
+  var NS="http://www.w3.org/2000/svg";
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var FOLD="#FF3B30";
+
+  /* pixel art on a 14x14 grid: A is the spade, B is the folded corner */
+  var SPADE_ROWS={0:[[6,7]],1:[[5,8]],2:[[4,9]],3:[[3,10]],4:[[2,11]],5:[[1,12]],6:[[1,12]],7:[[1,12]],8:[[2,11]],9:[[3,4],[6,7],[9,10]],10:[[6,7]],11:[[5,8]],12:[[4,9]]};
+  var A=[];
+  Object.keys(SPADE_ROWS).forEach(function(y){SPADE_ROWS[y].forEach(function(r){for(var x=r[0];x<=r[1];x++)A.push([x,+y]);});});
+  var B=[[11,11],[12,11],[13,11],[11,12],[12,12],[11,13]];
+  window.__foldedPix={A:A,B:B};
+
+  function build(svg){
+    svg.innerHTML="";svg.classList.add("px");
+    [A,B].forEach(function(set,i){
+      var g=document.createElementNS(NS,"g");
+      set.forEach(function(p){
+        var r=document.createElementNS(NS,"rect");
+        r.setAttribute("x",p[0]);r.setAttribute("y",p[1]);
+        r.setAttribute("width","1.02");r.setAttribute("height","1.02");
+        r.setAttribute("fill",i?FOLD:"currentColor");g.appendChild(r);
+      });
+      svg.appendChild(g);
+    });
+  }
+  document.querySelectorAll(".logo-sm").forEach(build);
+
+  var css0=getComputedStyle(document.documentElement);var FG=css0.getPropertyValue("--fg").trim()||"#F6F6F4";
+
+  /* living background: drifting pixel spades and cards, soft blobs, scroll parallax */
+  (function(){
+    var bg=document.getElementById("bg");if(!bg||!bg.getContext)return;
+    var g=bg.getContext("2d"),Wd=0,Ht=0,dpr=1,items=[],blobs=[],lastT=performance.now();
+    var NEON=["#F6F6F4","#BDBDB8","#8E8E89","#F6F6F4","#6E6E69","#BDBDB8"];
+    var cells=A.concat(B);
+    function rnd(a,b){return a+Math.random()*(b-a);}
+    var cache={};
+    function sprite(kind,col,cell){
+      var key=kind+col+Math.round(cell*4);
+      if(cache[key])return cache[key];
+      var pad=24,c=document.createElement("canvas"),x;
+      if(kind==="card"){
+        var w=cell*26,h=cell*36;c.width=Math.ceil(w+pad*2);c.height=Math.ceil(h+pad*2);x=c.getContext("2d");
+        x.translate(pad,pad);x.shadowColor=col;x.shadowBlur=14;x.strokeStyle=col;x.lineWidth=1.4;
+        x.beginPath();if(x.roundRect)x.roundRect(0,0,w,h,cell*3);else x.rect(0,0,w,h);x.stroke();
+        x.globalAlpha=.6;x.setLineDash([2,3]);x.beginPath();if(x.roundRect)x.roundRect(cell*2,cell*2,w-cell*4,h-cell*4,cell*2);else x.rect(cell*2,cell*2,w-cell*4,h-cell*4);x.stroke();x.setLineDash([]);x.globalAlpha=1;
+        var k=cell*.9;x.fillStyle=col;x.translate(w/2-7*k,h/2-7*k);
+        for(var i=0;i<cells.length;i++)x.fillRect(cells[i][0]*k,cells[i][1]*k,k*.86,k*.86);
+      }else{
+        var s2=cell*14;c.width=Math.ceil(s2+pad*2);c.height=c.width;x=c.getContext("2d");
+        x.translate(pad,pad);x.shadowColor=col;x.shadowBlur=12;x.fillStyle=col;
+        for(var j=0;j<cells.length;j++)x.fillRect(cells[j][0]*cell,cells[j][1]*cell,cell*.86,cell*.86);
+      }
+      cache[key]=c;return c;
+    }
+    function make(){
+      var kind=Math.random()<.28?"card":"pips",depth=rnd(.15,1);
+      var cell=kind==="card"?rnd(1.4,2.4)*(.6+depth):rnd(2.2,5)*(.6+depth);
+      cell=Math.round(cell*2)/2;
+      var col=NEON[Math.floor(Math.random()*NEON.length)];
+      return{kind:kind,col:col,x:rnd(0,Wd),y:rnd(0,Ht*1.6),vx:rnd(-6,6)*depth,vy:rnd(-10,-3)*depth,depth:depth,cell:cell,
+        rot:rnd(-.5,.5),target:0,spin:0,next:rnd(1,9),alpha:rnd(.1,.26)*(.45+depth*.7),tilt:rnd(-.35,.35),img:sprite(kind,col,cell)};
+    }
+    function makeBlob(){
+      return{col:"255,255,255",x:rnd(0,1),y:rnd(0,1),r:rnd(.28,.45),sp:rnd(.02,.05),ph:rnd(0,6.28)};
+    }
+    function size(){
+      dpr=Math.min(2,window.devicePixelRatio||1);Wd=window.innerWidth;Ht=window.innerHeight;
+      bg.width=Math.round(Wd*dpr);bg.height=Math.round(Ht*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+      var n=Math.round(Math.min(40,Math.max(14,Wd*Ht/40000)));
+      while(items.length<n)items.push(make());items.length=n;
+      if(!blobs.length)for(var i=0;i<4;i++)blobs.push(makeBlob(i));
+      if(reduce)paint(performance.now());
+    }
+    function paint(now){
+      var dt=Math.min(.05,(now-lastT)/1000);lastT=now;var t=now/1000;
+      var sy=window.scrollY||0,m=Math.max(Wd,Ht);
+      g.clearRect(0,0,Wd,Ht);
+      g.globalCompositeOperation="lighter";
+      for(var b=0;b<blobs.length;b++){
+        var bl=blobs[b],bx=(bl.x+Math.sin(t*bl.sp+bl.ph)*.18)*Wd,by=(bl.y+Math.cos(t*bl.sp*1.3+bl.ph)*.16)*Ht-sy*.05,r=bl.r*m;
+        var gr=g.createRadialGradient(bx,by,0,bx,by,r);
+        gr.addColorStop(0,"rgba("+bl.col+",0.035)");gr.addColorStop(1,"rgba("+bl.col+",0)");
+        g.fillStyle=gr;g.fillRect(bx-r,by-r,r*2,r*2);
+      }
+      for(var i=0;i<items.length;i++){
+        var it=items[i];
+        if(!reduce){
+          it.x+=it.vx*dt;it.y+=it.vy*dt;it.next-=dt;
+          if(it.next<=0){it.target+=Math.PI*2;it.next=rnd(6,14);}
+          it.spin+=(it.target-it.spin)*Math.min(1,dt*2.6);
+        }
+        var py=((it.y-sy*it.depth*.35)%(Ht+240)+Ht+240)%(Ht+240)-120;
+        var px=((it.x%(Wd+240))+Wd+240)%(Wd+240)-120;
+        var flick=reduce?1:.85+.15*Math.sin(t*3+i);
+        g.save();g.translate(px,py);g.rotate(it.rot+it.spin+(it.kind==="card"?it.tilt:0));
+        g.globalAlpha=it.alpha*flick;
+        g.drawImage(it.img,-it.img.width/2,-it.img.height/2);
+        g.restore();
+      }
+      g.globalCompositeOperation="source-over";g.globalAlpha=1;
+      if(!reduce)requestAnimationFrame(paint);
+    }
+    size();window.addEventListener("resize",size);
+    if(!reduce)requestAnimationFrame(paint);
+    window.__bgBurst=function(){if(reduce)return;for(var i=0;i<items.length;i++)items[i].target+=Math.PI*2;};
+  })();
+
+  /* pixel engine: the spade and its folded corner are rasterised onto a low-res grid every frame */
+  var cv=document.getElementById("logo-big"),ctx=cv.getContext("2d");
+  var G=34,S=1.5,C=7,mA=[],mB=[];
+  for(var r=0;r<14;r++){mA.push([0,0,0,0,0,0,0,0,0,0,0,0,0,0]);mB.push([0,0,0,0,0,0,0,0,0,0,0,0,0,0]);}
+  A.forEach(function(p){mA[p[1]][p[0]]=1;});B.forEach(function(p){mB[p[1]][p[0]]=1;});
+  var cx=0,cy=0;B.forEach(function(p){cx+=p[0]+.5-C;cy+=p[1]+.5-C;});cx/=B.length;cy/=B.length;
+  var cl=Math.hypot(cx,cy)||1,dirx=-cx/cl,diry=-cy/cl;
+  var I=new Float32Array(G*G),IB=new Float32Array(G*G),RI=new Float32Array(G*G);
+  var W=0,cell=0;
+  var CY=FG;
+  function size(){var b=cv.getBoundingClientRect();var d=Math.min(2,window.devicePixelRatio||1);W=Math.max(1,Math.round(b.width*d));if(cv.width!==W){cv.width=W;cv.height=W;}cell=W/G;if(reduce)requestAnimationFrame(frame);}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;}
+  function hit(m,qx,qy,c,s){var u=(qx*c+qy*s)/S+C,v=(-qx*s+qy*c)/S+C;if(u<0||v<0||u>=14||v>=14)return 0;return m[v|0][u|0];}
+  var burst=0,burstT=0,last=performance.now(),t0=last;
+  function frame(now){
+    var dt=Math.min(.05,(now-last)/1000);last=now;
+    var t=(now-t0)/1000;
+    var P=7,SP=1.6,k=Math.floor(t/P),f=t-k*P,e,sep,flash=0;
+    if(f<SP){e=ease(f/SP);sep=Math.sin(Math.PI*f/SP)*3.4;}else{e=1;sep=0;flash=Math.max(0,1-(f-SP)/.4);}
+    var diff=burstT-burst;burst+=diff*Math.min(1,dt*3.4);sep+=Math.min(6,Math.abs(diff)*1.6);
+    var intro=Math.max(0,1-t/1.8);intro=intro*intro*(3-2*intro);sep+=intro*20;
+    var th=(k+e)*Math.PI*2+burst+intro*Math.PI*2;
+    if(reduce){th=0;sep=0;flash=0;}
+    var c=Math.cos(th),s=Math.sin(th);
+    var ox=(dirx*c-diry*s)*sep*S,oy=(dirx*s+diry*c)*sep*S;
+    var decay=reduce?0:Math.exp(-dt*11),i,j,idx,px,py;
+    for(j=0;j<G;j++)for(i=0;i<G;i++){
+      px=i+.5-G/2;py=j+.5-G/2;idx=j*G+i;
+      I[idx]=hit(mA,px-ox,py-oy,c,s)?1:I[idx]*decay;
+      IB[idx]=hit(mB,px+ox,py+oy,c,s)?1:IB[idx]*decay;
+    }
+    RI.fill(0);
+    var R=15.4,head=-t*2.1-burst*.6,base=.09+flash*.35;
+    if(reduce)head=0;
+    for(var q=0;q<96;q++){
+      var a=q/96*Math.PI*2;
+      i=Math.round(G/2+R*Math.cos(a)-.5);j=Math.round(G/2+R*Math.sin(a)-.5);
+      if(i<0||j<0||i>=G||j>=G)continue;
+      var best=base;
+      for(var hh=0;hh<2;hh++){var d=((a-(head+hh*Math.PI))%(Math.PI*2)+Math.PI*2)%(Math.PI*2);if(d<1.9){var bb=Math.pow(1-d/1.9,2)*.95;if(bb>best)best=bb;}}
+      idx=j*G+i;if(best>RI[idx])RI[idx]=best;
+    }
+    ctx.clearRect(0,0,W,W);
+    var gap=Math.max(1,cell*.14),sz=cell-gap;
+    for(idx=0;idx<G*G;idx++){
+      var va=I[idx],vb=IB[idx],col=CY,alpha;
+      if(va>=vb){alpha=va>=.999?1:va*.32;}else{alpha=vb>=.999?1:vb*.32;col=FOLD;}
+      if(RI[idx]>alpha){alpha=RI[idx];col=FG;}
+      if(alpha<.02)continue;
+      if(flash>0&&va>=.999)col=FG;
+      i=idx%G;j=(idx/G)|0;
+      ctx.fillStyle=col;ctx.globalAlpha=alpha;
+      ctx.fillRect(i*cell+gap/2,j*cell+gap/2,sz,sz);
+    }
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  size();
+  if(window.ResizeObserver)new ResizeObserver(size).observe(cv);else window.addEventListener("resize",size);
+  requestAnimationFrame(frame);
+  /* when the opening sequence hands over, show the hero spade at rest instead of replaying its own intro */
+  window.addEventListener("folded:intro-end",function(){var n=performance.now();t0=n-2100;last=n;});
+
+  var card=document.getElementById("card");
+  function spin(){
+    if(!reduce)burstT+=Math.PI*2;
+    if(window.__bgBurst)window.__bgBurst();
+    card.classList.remove("peel");void card.offsetWidth;card.classList.add("peel");
+  }
+  card.addEventListener("animationend",function(e){if(e.animationName==="peeltap")card.classList.remove("peel");});
+  card.addEventListener("click",spin);
+  card.addEventListener("contextmenu",function(e){e.preventDefault();});
+  card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();spin();}});
+
+  /* panels settle into place once as they come near the viewport; headline underlines draw in */
+  var flips=[].slice.call(document.querySelectorAll(".flip"));
+  if(flips[0])flips[0].classList.add("drawn");
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        var el=en.target,sib=el.parentElement?[].slice.call(el.parentElement.children).filter(function(x){return x.classList.contains("flip");}):[];
+        var delay=Math.max(0,sib.indexOf(el))*90;
+        el.style.animationDelay=delay+"ms";
+        el.classList.add("play","drawn");
+        el.addEventListener("animationend",function h(ev){if(ev.target!==el)return;el.classList.remove("play");el.style.animationDelay="";el.removeEventListener("animationend",h);});
+        io.unobserve(el);
+      });
+    },{rootMargin:"0px 0px 12% 0px",threshold:0});
+    flips.forEach(function(el,i){if(i>0)io.observe(el);});
+  }else{
+    flips.forEach(function(el){el.classList.add("drawn");});
+  }
+
+  /* floating fold: every visible panel folds over and back */
+  var fab=document.getElementById("fab");
+  fab.addEventListener("click",function(){
+    spin();
+    if(reduce)return;
+    fab.classList.remove("go");void fab.offsetWidth;fab.classList.add("go");
+    var vh=window.innerHeight,n=0;
+    flips.forEach(function(el){
+      var b=el.getBoundingClientRect();
+      if(b.bottom<0||b.top>vh)return;
+      el.classList.remove("play","wave");void el.offsetWidth;
+      el.style.animationDelay=(n++*70)+"ms";
+      el.classList.add("wave");
+      el.addEventListener("animationend",function h(ev){if(ev.target!==el)return;el.classList.remove("wave");el.style.animationDelay="";el.removeEventListener("animationend",h);});
+    });
+  });
+
+  /* folded words: tap to unfold them */
+  var words=[].slice.call(document.querySelectorAll(".fw")),dots=document.getElementById("hunt-dots"),count=document.getElementById("hunt-count");
+  words.forEach(function(){var d=document.createElement("i");dots.appendChild(d);});
+  function tally(){
+    var up=words.filter(function(w){return w.classList.contains("up");}).length;
+    [].forEach.call(dots.children,function(d,i){d.classList.toggle("on",i<up);});
+    count.textContent=up===words.length?"All unfolded. You'd make a good holder.":up+"/"+words.length;
+  }
+  words.forEach(function(w){
+    w.setAttribute("aria-pressed","false");
+    w.addEventListener("click",function(){var on=w.classList.toggle("up");w.setAttribute("aria-pressed",on?"true":"false");tally();if(on&&words.every(function(x){return x.classList.contains("up");}))spin();});
+  });
+  tally();
+
+  /* simulation (only reachable when the simulate buttons are enabled) */
+  var B58="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  function wallet(){var s="",e="",i;for(i=0;i<4;i++)s+=B58[Math.floor(Math.random()*B58.length)];for(i=0;i<3;i++)e+=B58[Math.floor(Math.random()*B58.length)];return s+"…"+e;}
+  var st={pool:0,paid:0,caught:0,holders:0};
+  var logEl=document.getElementById("log"),feed=document.getElementById("feed-body"),toasts=document.getElementById("toasts");
+  function fmt(n,d){return (+n||0).toFixed(d==null?3:d);}
+  function now(){var d=new Date();return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2);}
+  function log(a,b,hitCls){var d=document.createElement("div");d.className="ev"+(hitCls?" hit":"");d.innerHTML="<div>"+a+"</div>"+(b?"<div>"+b+"</div>":"");logEl.prepend(d);while(logEl.children.length>5)logEl.lastChild.remove();}
+  function bump(id,txt){var el=document.getElementById(id);el.textContent=txt;el.classList.add("bump");setTimeout(function(){el.classList.remove("bump");},500);}
+  function setStats(){bump("s-pool",fmt(st.pool)+" SOL");document.getElementById("s-paid").textContent=fmt(st.paid)+" SOL";bump("s-caught",String(st.caught));}
+  function toast(html){
+    var t=document.createElement("div");t.className="toast";t.innerHTML=html;toasts.prepend(t);
+    while(toasts.children.length>3)toasts.lastChild.remove();
+    setTimeout(function(){t.classList.add("out");setTimeout(function(){t.remove();},400);},3200);
+  }
+  function row(ev,fresh){
+    var tr=document.createElement("tr");if(fresh)tr.className=ev.early?"new flash":"new";
+    tr.innerHTML="<td>"+ev.t+"</td><td>"+ev.w+"</td><td class='r'>"+fmt(ev.sold,2)+" SOL</td><td class='r'>"+ev.held+"</td>"+
+      (ev.early?"<td class='r'>"+fmt(ev.pay,4)+" SOL</td><td class='r'>"+ev.to+"</td><td><span class='tag sent'>SENT INSTANTLY</span></td>"
+               :"<td class='r muted'>—</td><td class='r muted'>—</td><td><span class='tag'>HELD 15+ MIN</span></td>");
+    if(feed.querySelector("td[colspan]"))feed.innerHTML="";
+    feed.prepend(tr);while(feed.children.length>8)feed.lastChild.remove();
+  }
+  function makeEvent(forceEarly){
+    var early=forceEarly||Math.random()<.7,sold=Math.random()*3+.15;
+    var m=early?Math.floor(Math.random()*14+1):Math.floor(Math.random()*600+16);
+    var held=early?m+"m":(m<60?m+"m":Math.floor(m/60)+"h "+(m%60)+"m");
+    var pay=early?Math.min(sold*.05,st.pool*.03):0;
+    return{t:now(),w:wallet(),early:early,sold:sold,held:held,pay:pay,to:Math.max(1,Math.floor(st.holders+Math.random()*10-3))};
+  }
+  function simulate(force){
+    var ev=makeEvent(force);
+    st.pool+=ev.sold*.003*.5;
+    if(ev.early){
+      st.pool-=ev.pay;st.paid+=ev.pay;st.caught++;st.holders=ev.to;
+      log("fold detected · <b>"+ev.w+"</b> · "+fmt(ev.sold,2)+" SOL · held "+ev.held,"payout sent · <span class='ok'>"+fmt(ev.pay,4)+" SOL to "+ev.to+" holders</span>",true);
+      toast("<b>Fold caught</b> · "+fmt(ev.sold,2)+" SOL sold after "+ev.held+". The pot pays "+fmt(ev.pay,4)+" SOL to "+ev.to+" holders.");
+      spin();
+    }else{
+      log("sell <b>"+ev.w+"</b> · "+fmt(ev.sold,2)+" SOL · held "+ev.held,"held 15+ min → not a fold");
+    }
+    setStats();row(ev,true);
+  }
+  var EMPTY_PRE="<tr><td colspan='7' class='muted'>No folds yet. Live payouts show up here after launch.</td></tr>";
+  feed.innerHTML=EMPTY_PRE;
+  log("engine on standby","payout = min(5% of sale, 3% of pot)");
+  document.getElementById("sim-btn").addEventListener("click",function(){simulate(true);});
+  document.getElementById("sim-btn-2").addEventListener("click",function(){simulate(true);});
+  var running=false,timer=null,pauseBtn=document.getElementById("pause-btn"),runLabel=document.getElementById("run-label");
+  function sync(){pauseBtn.textContent=running?"pause":"resume";runLabel.textContent=LIVE?"RUNNING":"STANDBY";clearInterval(timer);if(running)timer=setInterval(function(){simulate(false);},5200);}
+  pauseBtn.addEventListener("click",function(){running=!running;sync();});
+  sync();
+
+  /* live mode: when the FOLDED engine answers, read real data from it */
+  var LIVE=false,seen=new Set(),firstLoad=true;
+  function api(path){return CONFIG.api.replace(/\/$/,"")+path;}
+  function getJson(path){return fetch(api(path),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;});}
+  function short(a){return a?a.slice(0,4)+"…"+a.slice(-3):"—";}
+  function hhmmss(ts){var d=new Date(ts*1000);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2);}
+  function heldStr(sec){if(sec==null)return"—";var m=Math.floor(sec/60);return m<60?m+"m":Math.floor(m/60)+"h "+(m%60)+"m";}
+  function esc(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function statusOf(e){
+    var s=String(e.status||"processing").toLowerCase().replace(/[_-]+/g," ").trim();
+    if(s==="queued"||s==="pending")return{label:"FOLD QUEUED",cls:"tag fold",log:"payout queued"};
+    if(s.indexOf("carr")===0)return{label:"CARRIED OVER",cls:"tag",log:"payout carried over"};
+    return{label:s.toUpperCase(),cls:"tag",log:"payout "+s};
+  }
+  function liveRowHtml(e){
+    var tag;
+    if(!e.early)tag=e.held==null?"<span class='tag'>BOUGHT BEFORE TRACKING</span>":"<span class='tag'>HELD 15+ MIN</span>";
+    else if(e.payout>0)tag="<span class='tag sent'>SENT INSTANTLY</span>";
+    else{var so=statusOf(e);tag="<span class='"+so.cls+"'>"+esc(so.label)+"</span>";}
+    return "<td>"+hhmmss(e.ts)+"</td><td>"+esc(short(e.wallet))+"</td><td class='r'>"+fmt(e.sold,2)+" SOL</td><td class='r'>"+heldStr(e.held)+"</td>"+
+      (e.early?"<td class='r'>"+(e.payout>0?fmt(e.payout,4)+" SOL":"—")+"</td><td class='r'>"+(esc(e.recipients)||"—")+"</td>":"<td class='r muted'>—</td><td class='r muted'>—</td>")+"<td>"+tag+"</td>";
+  }
+  function applyStats(d){
+    document.getElementById("s-pool").textContent=d.pool!=null?fmt(d.pool)+" SOL":"—";
+    document.getElementById("s-paid").textContent=fmt(d.paid||0)+" SOL";
+    document.getElementById("s-caught").textContent=String(d.caught||0);
+  }
+  function pollLive(){
+    getJson("/stats").then(function(d){if(d)applyStats(d);}).catch(function(){});
+    getJson("/feed").then(function(list){
+      if(!Array.isArray(list))return;
+      feed.innerHTML="";
+      var logs=[];
+      list.forEach(function(e){
+        var tr=document.createElement("tr");tr.innerHTML=liveRowHtml(e);
+        var isNew=!seen.has(e.id+":"+e.status);
+        if(isNew&&!firstLoad)tr.className=e.early?"new flash":"new";
+        feed.appendChild(tr);
+        if(isNew&&!firstLoad&&!seen.has(e.id))logs.push(function(){
+          if(e.early&&e.payout>0){
+            log("fold detected · <b>"+esc(short(e.wallet))+"</b> · "+fmt(e.sold,2)+" SOL · held "+heldStr(e.held),"payout sent · <span class='ok'>"+fmt(e.payout,4)+" SOL to "+esc(e.recipients)+" holders</span>",true);
+            toast("<b>+"+fmt(e.payout,4)+" SOL</b> sent to "+esc(e.recipients)+" holders · instant");spin();
+          }else if(e.early){
+            log("fold detected · <b>"+esc(short(e.wallet))+"</b> · "+fmt(e.sold,2)+" SOL · held "+heldStr(e.held),esc(statusOf(e).log),true);
+          }else{
+            log("sell <b>"+esc(short(e.wallet))+"</b> · "+fmt(e.sold,2)+" SOL · held "+heldStr(e.held),e.held==null?"bought before tracking → not a fold":"held 15+ min → not a fold");
+          }
+        });
+        seen.add(e.id);seen.add(e.id+":"+e.status);
+      });
+      logs.reverse().forEach(function(f){f();});
+      if(!list.length)feed.innerHTML="<tr><td colspan='7' class='muted'>No folds yet. The first one will show up here.</td></tr>";
+      firstLoad=false;
+    }).catch(function(){});
+  }
+  function goLive(d){
+    LIVE=true;running=false;sync();
+    ["sim-btn","sim-btn-2","pause-btn"].forEach(function(id){var el=document.getElementById(id);if(el)el.hidden=true;});
+    runLabel.textContent=d.dryRun?"DRY RUN":"LIVE";
+    var label=d.dryRun?"LIVE DATA · DRY RUN, NO SOL SENT YET":"LIVE · READ FROM THE CHAIN";
+    document.getElementById("feed-note").textContent=d.dryRun?"The engine is in a dry run, so no SOL is being sent yet.":"Read from the chain and updated every few seconds.";
+    document.querySelectorAll(".live-tag").forEach(function(el){el.textContent=label;el.hidden=false;});
+    logEl.innerHTML="";log("engine online · watching every sell","payout = min(5% of sale, 3% of pot)");
+    applyStats(d);pollLive();setInterval(pollLive,4000);
+  }
+  function checkLive(){
+    getJson("/stats").then(function(d){if(d&&d.live)goLive(d);else setTimeout(checkLive,20000);}).catch(function(){setTimeout(checkLive,20000);});
+  }
+  checkLive();
+
+  /* wallet lookup */
+  var TIER_NAMES={1:"Pair",2:"Flush",3:"Royal"};
+  var wForm=document.getElementById("w-form"),wAddr=document.getElementById("w-addr"),wErr=document.getElementById("w-err");
+  function wClear(msg){
+    ["w-bal","w-tier","w-rec","w-pend"].forEach(function(id){document.getElementById(id).textContent="—";});
+    document.getElementById("w-status").textContent=msg;
+  }
+  var wSeq=0;
+  wAddr.addEventListener("input",function(){wErr.hidden=true;wSeq++;wClear("Paste an address to check it.");});
+  wForm.addEventListener("submit",function(e){
+    e.preventDefault();
+    var a=wAddr.value.trim(),seq=++wSeq;
+    wErr.hidden=true;wClear("Paste an address to check it.");
+    if(!a){wErr.textContent="Paste a wallet address first.";wErr.hidden=false;return;}
+    if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a)){wErr.textContent="That doesn't look like a Solana address. Check for missing characters.";wErr.hidden=false;return;}
+    var st2=document.getElementById("w-status");
+    if(!LIVE){st2.textContent="Wallet lookup goes live at launch.";return;}
+    st2.textContent="Checking…";
+    fetch(api("/wallet/")+encodeURIComponent(a),{cache:"no-store"}).then(function(r){return r.json();}).then(function(w){
+      if(seq!==wSeq)return;
+      if(w.error){wErr.textContent=w.error;wErr.hidden=false;st2.textContent="—";return;}
+      var mult=+w.multiplier||0,name=TIER_NAMES[Math.round(mult)]||w.tier;
+      document.getElementById("w-bal").textContent=Math.floor(+w.balance||0).toLocaleString("en-US");
+      document.getElementById("w-tier").textContent=w.tier?name+" · "+mult+"×":"Below 100k";
+      document.getElementById("w-rec").textContent=fmt(w.received,4)+" SOL";
+      document.getElementById("w-pend").textContent=fmt(w.pending,4)+" SOL";
+      st2.textContent=!w.tier?"Hold 100,000+ tokens to receive payouts.":w.eligibleInSec>0?"Receiving payouts in "+Math.ceil(w.eligibleInSec/60)+" min.":"Receiving payouts on every fold.";
+    }).catch(function(){if(seq===wSeq)st2.textContent="Couldn't reach the engine. Try again in a moment.";});
+  });
+
+  /* ticker */
+  var items=["A <b>1 SOL</b> FOLD → <b>0.05 SOL</b> TO HOLDERS","PAYOUTS ARE <b>INSTANT</b>","SELL UNDER <b>15 MIN</b> → THE POT PAYS HOLDERS","<b>50%</b> OF CREATOR FEES FUND THE POT","PAYOUT = <b>5%</b> OF SALE, MAX <b>3%</b> OF POT","ROYAL TIER <b>5M+</b> EARNS <b>3×</b>","TRADE ON <b>AXIOM</b>"];
+  var tk=document.getElementById("ticker"),html=items.map(function(t){return"<span>"+t+"</span><span class='sep'></span>";}).join("");
+  tk.innerHTML=html+html;
+
+  /* calculator */
+  function tierOf(b){return b>=5e6?["ROYAL",3]:b>=1e6?["FLUSH",2]:b>=1e5?["PAIR",1]:["NOT ELIGIBLE",0];}
+  function calc(){
+    function v(id){var x=parseFloat(document.getElementById(id).value);return isFinite(x)&&x>=0?x:0;}
+    var bal=v("c-bal"),cnt=v("c-n"),avg=v("c-s"),pool=v("c-p"),W2=v("c-w");
+    var t=tierOf(bal),w=bal*t[1];
+    var per=Math.min(avg*.05,pool*.03);
+    var all=per*cnt;
+    var share=w>0?w/(W2+w):0,capped=Math.min(share,.10),day=all*capped;
+    document.getElementById("o-tier").textContent=t[1]?t[0]+" · "+t[1]+"×":t[0]+" · BELOW 100K";
+    document.getElementById("o-day").innerHTML=fmt(day,4)+"<small>SOL</small>";
+    document.getElementById("o-per").textContent=fmt(per,4);
+    document.getElementById("o-all").textContent=fmt(all,2);
+    document.getElementById("b-all").style.width=(pool>0?Math.min(100,all/pool*100):0)+"%";
+    document.getElementById("o-share").textContent=(capped*100).toFixed(2)+"%";
+    document.getElementById("b-per").style.width=(avg>0?Math.min(100,per/(avg*.05)*100):0)+"%";
+    document.getElementById("b-share").style.width=Math.min(100,capped*1000)+"%";
+    document.getElementById("o-note").textContent=!t[1]?"Hold at least 100,000 tokens to qualify.":
+      (pool*.03<avg*.05?"The pot cap is active: each payout is limited to 3% of the pot. ":"")+(share>.10?"Your share is capped at 10% of each payout.":per>0&&per*capped<.0005?"Each share is under 0.0005 SOL, so it carries over until it is worth sending.":"Estimate assumes a steady pot; real payouts move with it.");
+  }
+  document.getElementById("calc-form").addEventListener("input",calc);
+  document.getElementById("calc-form").addEventListener("submit",function(e){e.preventDefault();});
+  calc();
+
+  /* site links: CA, X, Axiom. Empty values hide their buttons. */
+  function applySite(d){
+    if(d)["ca","xUrl","axiomUrl","siteUrl"].forEach(function(k){if(typeof d[k]==="string")CONFIG[k]=d[k].trim();});
+    var need={ca:!!CONFIG.ca,x:!!CONFIG.xUrl,axiom:!!CONFIG.axiomUrl};
+    document.querySelectorAll("[data-need]").forEach(function(el){el.hidden=!need[el.getAttribute("data-need")];});
+    document.querySelectorAll("[data-ca]").forEach(function(el){
+      el.textContent=CONFIG.ca?(el.hasAttribute("data-short")?short(CONFIG.ca):CONFIG.ca):"not live yet";
+      if(CONFIG.ca)el.title=CONFIG.ca;
+    });
+    if(CONFIG.xUrl)document.querySelectorAll("a[data-x]").forEach(function(a){a.href=CONFIG.xUrl;});
+    if(CONFIG.axiomUrl)document.querySelectorAll("a[data-axiom]").forEach(function(a){a.href=CONFIG.axiomUrl;});
+  }
+  applySite();
+  fetch(api("/site"),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)applySite(d);}).catch(function(){});
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var label=btn.querySelector("[data-ca]")||btn.parentNode.querySelector("[data-ca]");
+      if(!CONFIG.ca){label.textContent="not live yet";setTimeout(function(){applySite();},1400);return;}
+      function done(){btn.classList.add("done");label.textContent="copied";setTimeout(function(){btn.classList.remove("done");applySite();},1200);}
+      try{navigator.clipboard.writeText(CONFIG.ca).then(done,function(){label.textContent=CONFIG.ca;});}catch(err){label.textContent=CONFIG.ca;}
+    });
+  });
+
+  /* nav: mark the section in view */
+  var navLinks=[].slice.call(document.querySelectorAll(".links a"));
+  if("IntersectionObserver" in window){
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting)return;
+        navLinks.forEach(function(a){
+          var on=a.getAttribute("href")==="#"+en.target.id;a.classList.toggle("on",on);
+          if(on){var n=a.parentNode;n.scrollTo({left:a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:reduce?"auto":"smooth"});}
+        });
+      });
+    },{rootMargin:"-45% 0px -50% 0px"});
+    document.querySelectorAll("main section[id], .hero").forEach(function(s){spy.observe(s);});
+  }
+})();
+</script>
+<script>
+/* opening sequence, 5 s: outline draws, spade builds, corner folds, wordmark, hand-off to the hero card */
+(function(){
+  var root=document.documentElement,el=document.getElementById("intro");
+  if(!el)return;
+  if(!root.classList.contains("intro")||!el.animate){root.classList.remove("intro");el.remove();return;}
+  try{sessionStorage.setItem("folded-intro","1");}catch(e){}
+  if("scrollRestoration" in history)history.scrollRestoration="manual";
+  window.scrollTo(0,0);
+
+  var $=function(s){return el.querySelector(s);};
+  var bg=$(".in-bg"),card=$(".in-card"),halo=$(".in-halo"),outline=$(".in-outline"),body=$(".in-body"),spade=$(".in-spade"),
+      seam=$(".in-seam"),wrap=$(".in-flapwrap"),flap=$(".in-flap"),sheen=$(".sheen"),shade=$(".shade"),word=$(".in-word"),ear=$(".in-word .ear"),
+      tag=$(".in-tag"),tagLine=$(".in-tag i"),skipBtn=$(".in-skip");
+  var heroCard=document.getElementById("card"),heroEar=heroCard&&heroCard.querySelector(".ear");
+  var NS="http://www.w3.org/2000/svg",FOLD="#FF3B30",FG="#F6F6F4";
+  var anims=[],timers=[],done=false;
+
+  /* match the hero card's proportions so the hand-off lands exactly */
+  var cw=card.getBoundingClientRect().width,ch=cw*1.4;
+  var hw=heroCard?heroCard.getBoundingClientRect().width:380;if(!hw)hw=380;
+  var heroE=heroEar?parseFloat(getComputedStyle(heroEar).width):72;
+  var k=cw/hw,R=22*k,E=heroE*k;
+  card.style.setProperty("--r",R+"px");card.style.setProperty("--e",E+"px");
+
+  /* outline: two halves drawn from the top centre, meeting at the bottom */
+  var x0=.75,r=R-.75,w=cw,h=ch;
+  outline.setAttribute("viewBox","0 0 "+w+" "+h);
+  outline.querySelector(".r").setAttribute("d","M"+w/2+" "+x0+"H"+(w-x0-r)+"A"+r+" "+r+" 0 0 1 "+(w-x0)+" "+(x0+r)+"V"+(h-x0-r)+"A"+r+" "+r+" 0 0 1 "+(w-x0-r)+" "+(h-x0)+"H"+w/2);
+  outline.querySelector(".l").setAttribute("d","M"+w/2+" "+x0+"H"+(x0+r)+"A"+r+" "+r+" 0 0 0 "+x0+" "+(x0+r)+"V"+(h-x0-r)+"A"+r+" "+r+" 0 0 0 "+(x0+r)+" "+(h-x0)+"H"+w/2);
+  outline.querySelectorAll("path").forEach(function(p){p.setAttribute("pathLength","1");});
+
+  /* spade: rasterised exactly like the hero canvas at rest, so the hand-off is seamless */
+  var pix=window.__foldedPix||{A:[],B:[]},G=34,S=1.5,C=7;
+  function grid(set){var m=[],i,j;for(i=0;i<14;i++)m.push(new Array(14).fill(0));set.forEach(function(p){m[p[1]][p[0]]=1;});
+    var out=[];for(j=0;j<G;j++)for(i=0;i<G;i++){var u=(i+.5-G/2)/S+C,v=(j+.5-G/2)/S+C;if(u>=0&&v>=0&&u<14&&v<14&&m[v|0][u|0])out.push([i,j]);}return out;}
+  var gap=.14,spadeCells=grid(pix.A),foldCells=grid(pix.B),minJ=99;
+  spadeCells.forEach(function(c){if(c[1]<minJ)minJ=c[1];});
+  function rect(c,col){var q=document.createElementNS(NS,"rect");q.setAttribute("x",c[0]+gap/2);q.setAttribute("y",c[1]+gap/2);q.setAttribute("width",1-gap);q.setAttribute("height",1-gap);q.setAttribute("fill",col);spade.appendChild(q);return q;}
+  var sRects=spadeCells.map(function(c){return[rect(c,FG),c];}),fRects=foldCells.map(function(c){return[rect(c,FOLD),c];});
+
+  function A(node,frames,start,dur,easing){var a=node.animate(frames,{delay:start,duration:dur,easing:easing||"cubic-bezier(.2,.7,.2,1)",fill:"both"});anims.push(a);return a;}
+  function later(fn,t){timers.push(setTimeout(fn,t));}
+  var IO="cubic-bezier(.65,0,.35,1)",OUT="cubic-bezier(.2,.7,.2,1)",SNAP="cubic-bezier(.7,0,.2,1)";
+
+  /* 0 – 1.0 s: the card draws itself */
+  A(skipBtn,[{opacity:0},{opacity:1}],600,400);
+  A(halo,[{opacity:0},{opacity:1}],200,1200,IO);
+  outline.querySelectorAll("path").forEach(function(p){A(p,[{strokeDashoffset:1},{strokeDashoffset:0}],120,880,IO);});
+  A(body,[{opacity:0},{opacity:1}],940,140,"linear");
+  A(wrap,[{opacity:0},{opacity:1}],940,140,"linear");
+  A(outline,[{opacity:1},{opacity:0}],1080,120,"linear");
+
+  /* 0.8 – 1.8 s: the spade builds from its tip down */
+  sRects.forEach(function(p){var c=p[1],d=780+(c[1]-minJ)*34+Math.abs(c[0]+.5-G/2)*9;
+    A(p[0],[{opacity:0,transform:"translateY(-1.2px) scale(.3)"},{opacity:1,transform:"none"}],d,320,OUT);});
+
+  /* 1.8 – 2.9 s: the corner lifts, folds over and shows the red */
+  A(flap,[
+    {transform:"rotate3d(1,-1,0,0deg)",easing:"cubic-bezier(.3,0,.4,1)"},
+    {transform:"rotate3d(1,-1,0,16deg)",offset:.28,easing:"cubic-bezier(.55,0,.15,1)"},
+    {transform:"rotate3d(1,-1,0,180deg)"}],1800,1050,"linear");
+  A(sheen,[{opacity:0},{opacity:1,offset:.55},{opacity:0}],1850,700,"linear");
+  A(shade,[{opacity:1},{opacity:0}],2350,600,OUT);
+  A(seam,[{opacity:0},{opacity:.45,offset:.35},{opacity:0}],1900,1100,"linear");
+  A(card,[{transform:"none"},{transform:"translateY(-3px)",offset:.45},{transform:"none"}],1800,1100,IO);
+  fRects.forEach(function(p,i){A(p[0],[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"none"}],2780+i*30,260,OUT);});
+
+  /* 2.7 – 4.0 s: wordmark and line */
+  word.querySelectorAll(".m span").forEach(function(s,i){A(s,[{transform:"translateY(115%)"},{transform:"none"}],2700+i*60,700,"cubic-bezier(.2,.8,.2,1)");});
+  A(ear,[{transform:"scale(0)"},{transform:"none"}],3300,260,SNAP);
+  A(tag,[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}],3200,500,OUT);
+  A(tagLine,[{transform:"scaleX(0)"},{transform:"none"}],3480,520,IO);
+
+  /* 4.05 – 5.2 s: zoom in. The card dives toward the viewer, fills the screen, and the site settles in out of it */
+  later(function(){
+    if(done)return;
+    el.style.pointerEvents="none";
+    window.dispatchEvent(new Event("folded:intro-end"));
+    A(word,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(10px)"}],0,280,IO);
+    A(tag,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(10px)"}],30,280,IO);
+    A(skipBtn,[{opacity:1},{opacity:0}],0,200,"linear");
+    A(halo,[{opacity:1},{opacity:0}],0,300,"linear");
+    A(spade,[{opacity:1},{opacity:0}],120,260,"linear");
+
+    var W=innerWidth,H=innerHeight,cr=card.getBoundingClientRect();
+    var fill=Math.max(W/cr.width,H/cr.height),S=fill*2.8;
+    /* zoom about the card's centre, pulling that centre toward the middle of the screen as it grows */
+    var dx=W/2-(cr.left+cr.width/2),dy=H/2-(cr.top+cr.height/2);
+    card.style.transformOrigin="50% 50%";
+    A(card,[{transform:"none"},{transform:"translate("+dx+"px,"+dy+"px) scale("+S+")"}],60,760,"cubic-bezier(.7,0,.86,.24)");
+    A(el,[{opacity:1},{opacity:0}],560,300,"linear");
+
+    /* the site arrives from the same zoom and settles */
+    var ease="cubic-bezier(.12,.8,.24,1)";
+    document.querySelectorAll("body > header, body > main").forEach(function(n){
+      var r=n.getBoundingClientRect();
+      n.style.transformOrigin=(W/2-r.left)+"px "+(H/2-r.top)+"px";
+      var a=n.animate([{transform:"scale(1.14)"},{transform:"none"}],{delay:560,duration:700,easing:ease,fill:"backwards"});
+      a.onfinish=function(){n.style.transformOrigin="";};
+      anims.push(a);
+    });
+    later(finish,900);
+  },4050);
+
+  function finish(){
+    if(done)return;done=true;
+    timers.forEach(clearTimeout);
+    root.classList.remove("intro");el.remove();
+    document.removeEventListener("keydown",onKey);
+  }
+  function skip(){
+    if(done)return;
+    timers.forEach(clearTimeout);
+    window.dispatchEvent(new Event("folded:intro-end"));
+    el.style.pointerEvents="none";
+    var f=el.animate([{opacity:1},{opacity:0}],{duration:240,easing:"linear",fill:"forwards"});
+    f.onfinish=function(){anims.forEach(function(a){a.cancel();});finish();};
+  }
+  function onKey(e){if(e.key==="Escape")skip();}
+  skipBtn.addEventListener("click",skip);
+  document.addEventListener("keydown",onKey);
+  later(finish,6500); /* safety net */
+})();
+</script>
+</body>
+</html>

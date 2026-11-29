@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="256" height="256" role="img" aria-label="FOLDED logo: a playing card with a spade and a folded corner" xmlns:c2pa="http://c2pa.org/manifest">
+  <title>FOLDED</title>
+  <!-- round avatar background: safe for circle crop -->
+  <circle cx="32" cy="32" r="32" fill="#050505"/>
+  <!-- card with the bottom-right corner folded away -->
+  <path d="M19 9H45A4 4 0 0 1 49 13V39L35 53H19A4 4 0 0 1 15 49V13A4 4 0 0 1 19 9Z"
+        fill="none" stroke="#F6F6F4" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- the folded flap -->
+  <path d="M49 39H39A4 4 0 0 0 35 43V53Z" fill="#FF3B30" stroke="#FF3B30" stroke-width="3.5" stroke-linejoin="round"/>
+  <!-- spade pip: the one thing that says "playing card" at 16px -->
+  <path d="M30 15C30 15 21 23 21 29A5 5 0 0 0 29.2 33C28.8 36 28 38 26.5 40H33.5C32 38 31.2 36 30.8 33A5 5 0 0 0 39 29C39 23 30 15 30 15Z" transform="translate(1.5 1)" fill="#F6F6F4"/>
+</svg>
